@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Secrets & Environment variables
+.env
+*.env.local
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data caches & SQLite DBs (created dynamically)
+data/cache/
+data/observations.db
+*.jsonl
+
+# Testing & Pytest
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  smartfish_dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smartfish_ai_hub
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      - DEMO_MODE=true
+      - DEFAULT_LAT=13.0827
+      - DEFAULT_LON=80.2707
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
